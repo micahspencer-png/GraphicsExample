@@ -7,6 +7,9 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using System.Xml.Linq;
+using static System.Net.Mime.MediaTypeNames;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement.TrackBar;
 
 namespace GraphicsExample
 {
@@ -21,9 +24,18 @@ namespace GraphicsExample
         void DrawLine() 
         { 
             Graphics g = DisplayPictureBox.CreateGraphics();
-            Pen thePen = new Pen(Color.Black);
+            Pen thePen = new Pen(Color.Red);
+            float dx = DisplayPictureBox.Width / 2;
+            float dy = DisplayPictureBox.Height / 2;
+            float sx = DisplayPictureBox.Width/100f;
+            float sy = DisplayPictureBox.Height/100f;
+            
+            g.TranslateTransform(dx, dy);
 
-            g.DrawLine(thePen,0,0,100,100);
+            g.ScaleTransform(sx, sy * -1);
+            
+            g.DrawLine(thePen,0,0,50,50);
+            g.DrawEllipse(thePen,0,-50,50,100);
 
             g.Dispose();
             thePen.Dispose();
@@ -38,6 +50,18 @@ namespace GraphicsExample
             g.DrawEllipse(thePen, x-size/2 ,y-size/2 ,size ,size);
             g.DrawLine(thePen, x - 3, y, x + 3, y);
             g.DrawLine(thePen, x, y - 3, x, y + 3);
+            g.Dispose();
+            thePen.Dispose();
+        }
+
+        void DrawImage() 
+        {
+            Graphics g = DisplayPictureBox.CreateGraphics();
+            Pen thePen = new Pen(Color.Black);
+            System.Drawing.Image image = System.Drawing.Image.FromFile("C:\\Users\\Micas\\OneDrive\\Documents\\Git\\Images\\DartBoard.jpg");
+            
+            g.DrawImage(image,0,0);
+
             g.Dispose();
             thePen.Dispose();
         }
@@ -58,8 +82,9 @@ namespace GraphicsExample
         {
             int x = 100;
             int y = 100;
-            DrawLine();
-            DrawDart(x,y);
+            //DrawLine();
+            //DrawImage();
+            //DrawDart(x,y);
         }
     }
 }
